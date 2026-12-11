@@ -4,6 +4,8 @@ An enterprise customer runs a fleet of industrial pumps across sites. Technician
 
 This is a small, runnable deployment slice for a Forward Deployed Engineer: it shows the integration boundary, a live Muse model call, a deterministic decision layer, tenant filtering, offline acceptance gates, and a route from prototype to a customer pilot. All fixtures are invented; there is no connection to a real ERP, CRM, or work-order system.
 
+**Open-weight extension:** [Fine-tune Muse Glimmer 30B on technician shorthand](finetune-glimmer-field-notes/README.md). It includes synthetic chat data, a QLoRA training configuration, and a base-versus-adapter evaluation path. Training has not been run in this repository.
+
 **[Open the interactive scenario explorer](index.html)** to walk through safety escalation, expired coverage, a prompt-injection attempt, and a cross-tenant access denial. It is a static educational simulation: its browser code cannot enforce real tenant security. The Python service implements the actual demo guardrails and optional Meta API call. For a local browser preview, run `python -m http.server 8000` at the repository root and open `http://localhost:8000/`.
 
 ## Run it

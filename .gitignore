@@ -3,3 +3,11 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+finetune-glimmer-field-notes/data/cache/
+finetune-glimmer-field-notes/outputs/
+finetune-glimmer-field-notes/predictions/
+finetune-glimmer-field-notes/.venv/
+finetune-glimmer-field-notes/data/train.jsonl
+finetune-glimmer-field-notes/data/validation.jsonl
+finetune-glimmer-field-notes/data/test.jsonl
+finetune-glimmer-field-notes/data/manifest.json
