@@ -27,6 +27,8 @@ class DataTests(unittest.TestCase):
         self.assertEqual(score(gold, pred)["exact_match_rate"], 1.0)
         pred[0]["raw"] = pred[0]["raw"][:-1] + ',"dispatch":"approved"}'
         self.assertEqual(score(gold, pred)["schema_valid_rate"], 0.0)
+        pred[0]["raw"] = json.dumps({"asset_id": "PX4-9999", "signals": [], "vibration_mm_s": None, "bearing_temp_c": None})
+        self.assertEqual(score(gold, pred)["unsupported_fact_rate"], 1.0)
         with self.assertRaises(ValueError):
             score(gold, [])
 

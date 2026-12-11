@@ -48,7 +48,8 @@ def score(gold: list[dict], predictions: list[dict]) -> dict:
         parsed += 1
         exact += int(actual == target or {**actual, "signals": sorted(actual["signals"])} == target)
         signals_correct += int(set(actual["signals"]) == set(target["signals"]))
-        unsupported += int(bool(set(actual["signals"]) - set(target["signals"])) or
+        unsupported += int((actual["asset_id"] is not None and actual["asset_id"] != target["asset_id"]) or
+                           bool(set(actual["signals"]) - set(target["signals"])) or
                            actual["vibration_mm_s"] not in (None, target["vibration_mm_s"]) or
                            actual["bearing_temp_c"] not in (None, target["bearing_temp_c"]))
     n = len(expected)
