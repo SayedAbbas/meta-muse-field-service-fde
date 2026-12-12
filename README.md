@@ -16,6 +16,8 @@ python evaluate.py
 python -m unittest discover -s tests -v
 ```
 
+For a source-visible human review packet using only tenant-scoped, effective evidence, run `python review.py --tenant acme --case CASE-001`. The packet marks cited documents when a valid model draft exists; citation IDs alone do not establish that every claim is supported. The CLI tenant is a local fixture selector, not an authentication mechanism.
+
 For a live Muse Spark 1.3 draft, obtain a [Meta Model API key](https://dev.meta.ai/docs/quickstart), then:
 
 ```bash
