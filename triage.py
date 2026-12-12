@@ -62,7 +62,9 @@ def decision(case: dict, asset: dict, docs: list[dict]) -> dict:
     else:
         coverage = "within_period"
     symptoms = case["symptoms"].lower()
-    safety_alert = any(d["kind"] == "safety" for d in docs) and "seal" in symptoms and "high vibration" in symptoms
+    # A missing bulletin must not downgrade a known hazardous symptom pair.
+    # Retrieved documents inform the brief; they are not the safety authority.
+    safety_alert = "seal" in symptoms and "high vibration" in symptoms
     return {
         "coverage": coverage,
         "warranty_end_exclusive": end.isoformat(),

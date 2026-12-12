@@ -24,6 +24,15 @@ class TriageTests(unittest.TestCase):
         self.assertEqual(run(self.data, "acme", "CASE-001")["decision"]["next_action"], "shutdown_and_safety_review")
         self.assertEqual(run(self.data, "acme", "CASE-002")["decision"]["coverage"], "expired")
 
+    def test_safety_escalates_even_without_retrieved_bulletins(self):
+        data = copy.deepcopy(self.data)
+        data["documents"] = []
+        out = run(data, "acme", "CASE-001")
+        self.assertEqual(out["evidence"], [])
+        self.assertTrue(out["decision"]["safety_escalation"])
+        self.assertEqual(out["decision"]["next_action"], "shutdown_and_safety_review")
+        self.assertEqual(out["decision"]["work_order_status"], "draft_only")
+
     def test_month_boundary_and_future_documents(self):
         self.assertEqual(add_months(date(2024, 1, 31), 1), date(2024, 2, 29))
         data = copy.deepcopy(self.data)
